@@ -75,10 +75,10 @@ Run the init script to create a sample table with test data:
 
 ```bash
 # Stop HBase
-docker-compose down
+docker compose down
 
 # Stop and remove volumes (deletes all data)
-docker-compose down -v
+docker compose down -v
 ```
 
 ## Troubleshooting
@@ -86,27 +86,27 @@ docker-compose down -v
 ### Check logs
 
 ```bash
-docker-compose logs -f
+docker compose logs -f
 ```
 
 ### Check status
 
 ```bash
-docker-compose ps
+docker compose ps
 ```
 
 ### Restart HBase
 
 ```bash
-docker-compose restart
+docker compose restart
 ```
 
 ### Rebuild after changes
 
 ```bash
-docker-compose down
-docker-compose build --no-cache
-docker-compose up -d
+docker compose down
+docker compose build --no-cache
+docker compose up -d
 ```
 
 ## Architecture
