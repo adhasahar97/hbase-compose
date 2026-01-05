@@ -1,0 +1,26 @@
+services:
+  hbase:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hbase
+    hostname: hbase
+    ports:
+      - "16000:16000"   # HBase Master
+      - "16010:16010"   # HBase Master Web UI
+      - "16020:16020"   # RegionServer
+      - "16030:16030"   # RegionServer Web UI
+      - "2181:2181"     # ZooKeeper
+    volumes:
+      - hbase_data:/tmp/hbase
+      - hbase_zk:/tmp/zookeeper
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:16010 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  hbase_data:
+  hbase_zk:
