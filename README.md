@@ -6,13 +6,13 @@ A simple HBase setup running on Docker Compose, compatible with ARM64 (Apple Sil
 
 ```bash
 # Build and start HBase
-docker-compose up -d
+docker compose up -d
 
 # Wait for HBase to be ready (about 30 seconds)
-docker-compose ps  # Check that status shows "healthy"
+docker compose ps  # Check that status shows "healthy"
 
 # Access HBase shell
-docker-compose exec hbase bin/hbase shell
+docker compose exec hbase bin/hbase shell
 ```
 
 ## Creating Tables
